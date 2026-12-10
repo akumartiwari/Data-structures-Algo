@@ -395,6 +395,7 @@ public class RecursionPatterns {
             if (idx == lis.size()) lis.add(num);
             else lis.set(idx, num);
         }
+        return lis.size();
     }
 
     // TC = O(nlogn), SC = O(n)
@@ -411,7 +412,7 @@ public class RecursionPatterns {
         }
 
         for (List<Integer> part : subsequences) {
-            total += part.size() - LIS(part);
+            total += part.size() - lengthOfLIS(part.stream().mapToInt(Integer::intValue).toArray());
         }
 
         return total;

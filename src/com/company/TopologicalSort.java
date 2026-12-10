@@ -6,6 +6,17 @@ import java.util.HashMap;
 // for every directed edge uv from vertex u to vertex v, u comes before v in the ordering.
 public class TopologicalSort {
 
+    /*
+      Problem statements covered in this class:
+      1) Return a valid topological ordering of a DAG.
+         - Solution: DFS post-order + stack (topoSort/findTopoSort).
+      2) Build a k x k matrix from row/column precedence constraints.
+         - Solution: Kahn's BFS topological sort for row and column graphs,
+           then place each value by (rowIndex, colIndex).
+      3) Minimum time to finish all courses with prerequisites and course durations.
+         - Solution: Topological traversal of DAG while propagating earliest finish time.
+    */
+
     // TOPOLOGICAL SORT
     // Use toplogical sort for indegree and pq to minimise the time taken to complete the course
     // TC = O(V+E) // As Simple DFS, SC = O(V) {Stack space}
@@ -15,6 +26,8 @@ public class TopologicalSort {
     // The idea is to do dfs for all nodes after marking them visited,
     // after returning from recursion calls add them to stack
 
+    // Problem: Given a DAG, return an order where each prerequisite appears before dependent nodes.
+    // Solution: DFS each unvisited node; push node after exploring neighbors; pop stack for topo order.
     public int[] topoSort(int N, List<List<Integer>> graph) {
         Stack<Integer> stk = new Stack<>();
         int[] vis = new int[N];
@@ -49,6 +62,11 @@ public class TopologicalSort {
     }
 
     /*
+      Problem (Build Matrix With Conditions):
+      Place numbers 1..k in a k x k matrix so rowConditions and colConditions are satisfied.
+      [a, b] in rowConditions => row(a) < row(b), and similarly for columns.
+
+      Solution:
       Steps:
         Build the graph using rowConditions
         Find topological sorting order for this graph
@@ -59,6 +77,8 @@ public class TopologicalSort {
 
     //TC  = O(N+E), SC = O(N) + O(N)
     // TOPO Sort using BFS algorithm
+    // Problem: Return one valid topological order from precedence constraints.
+    // Solution: Kahn's algorithm using indegree + queue of indegree-0 nodes.
     public List<Integer> generateTopoSort(int[][] conditions, int k) {
         List<List<Integer>> graph = new ArrayList<>();
         for (int i = 0; i < k; i++) graph.add(new ArrayList<>());
@@ -88,6 +108,8 @@ public class TopologicalSort {
         return ans;
     }
 
+    // Problem: Construct matrix using row-order and col-order constraints.
+    // Solution: Get topo order for rows and columns, map each value to row/col index, place it once.
     public int[][] buildMatrix(int k, int[][] rowConditions, int[][] colConditions) {
         List<Integer> order1 = generateTopoSort(rowConditions, k);
         List<Integer> order2 = generateTopoSort(colConditions, k);
@@ -106,6 +128,8 @@ public class TopologicalSort {
         return ans;
     }
 
+    // Problem: Each course has duration; prerequisites form DAG; find minimum total completion time.
+    // Solution: Topological traversal with time propagation from prerequisites to dependent courses.
     public int minimumTime(int n, int[][] relations, int[] time) {
         // create adjancy list of graph
         List<List<Integer>> graph = new ArrayList<>();

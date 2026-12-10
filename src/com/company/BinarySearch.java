@@ -242,15 +242,8 @@ public class BinarySearch {
     // Author: Anand
     public int maximumCandies(int[] candies, long k) {
         int n = candies.length;
-        long max = Integer.MIN_VALUE;
+        long max = Arrays.stream(candies).asLongStream().max().orElse(0);
         long[] arr = new long[n];
-
-        for (int i = 0; i < n; i++) {
-            arr[i] = candies[i];
-            //we need to find max for the upper bound in the binary search.
-            max = Math.max(max, arr[i]);
-        }
-
         return (int) binarySearch(n, k, arr, max);
     }
 

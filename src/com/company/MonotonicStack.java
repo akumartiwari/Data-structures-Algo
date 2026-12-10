@@ -4,6 +4,21 @@ import java.util.*;
 
 public class MonotonicStack {
 
+    public boolean isBalanced(String s) {
+        if (s.isEmpty()) return true;
+        Stack<Character> stk = new Stack<>();
+        for (char c : s.toCharArray()) {
+            if (c == '(' || c == '{' || c == '[') stk.push(c);
+            else {
+                if (stk.isEmpty()) return false;
+                char top = stk.pop();
+                if (c == ')' && top != '(') return false;
+                else if (c == '}' && top != '{') return false;
+                else if (c == ']' && top != '[') return false;
+            }
+        }
+        return stk.isEmpty();
+    }
 
     /*
     Input: nums = [1,3,4,3,1], threshold = 6
