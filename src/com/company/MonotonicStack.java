@@ -48,6 +48,57 @@ public class MonotonicStack {
     }
 
 
+    /*
+     * Determine whether s can become a valid parentheses string. A position with
+     * locked[i] == '1' cannot change; one with locked[i] == '0' can be either
+     * '(' or ')'. A valid string has matching pairs in the correct order.
+     *
+     * An odd-length string cannot be valid. Otherwise, scan left to right and
+     * store indices of unmatched locked '(' and unused unlocked positions.
+     * Match each locked ')' with a locked '(' if possible, preserving the more
+     * flexible unlocked positions; otherwise, use an earlier unlocked position
+     * as '('. If neither is available, this ')' cannot be matched.
+     *
+     * After the scan, match each remaining locked '(' with an unlocked position
+     * to its right, used as ')'. Indices matter because ')' must follow '('.
+     * Any remaining unlocked positions can be arranged into pairs.
+     *
+     * Examples:
+     * s = "))()", locked = "0101": change index 0 to '('; result "()()" is valid.
+     * s = ")(", locked = "01": the unlocked index 0 is before the locked '(',
+     * so it cannot close it; return false.
+     *
+     * Time: O(n); space: O(n).
+     */
+    public boolean canBeValid(String s, String locked) {
+        if (s.length() % 2 != 0) return false;
+
+        Stack<Integer> opBr = new Stack<>();
+        Stack<Integer> unStk = new Stack<>();
+
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (c == '(' && locked.charAt(i) == '1') opBr.push(i);
+            else if (locked.charAt(i) == '0') unStk.push(i);
+
+            else if (c == ')' && locked.charAt(i) == '1') {
+                if (!opBr.isEmpty()) opBr.pop();
+                else if (!unStk.isEmpty()) unStk.pop();
+                else return false;
+            }
+        }
+
+        while (!opBr.isEmpty()) {
+            int opInd = opBr.pop();
+            if (unStk.isEmpty()) return false;
+            int unInd = unStk.pop();
+            if (opInd > unInd) return false;
+        }
+
+        return unStk.size() % 2 == 0;
+    }
+
+
     //Author: Anand
     /*
      Input: nums = [5,3,4,4,7,3,6,11,8,5,11]
