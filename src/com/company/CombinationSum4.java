@@ -5,6 +5,9 @@ import java.util.Arrays;
 // TOP_DOWN
 // Backtracking
 class CombinationSum4 {
+    // Problem: Count ordered sequences of nums that sum to target.
+    // Algorithm: Memoize the number of ways for each remaining target and try every number next.
+    // Example: Input nums=[1,2,3],target=4; Output 7; Explanation: seven ordered sequences sum to 4.
     public int combinationSum4(int[] nums, int target) {
         int n = nums.length;
         int[] memo = new int[target + 1];

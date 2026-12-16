@@ -36,6 +36,9 @@ public class TwoPointer {
             }
         }
 
+        // Problem: Check whether str2 can be made a subsequence by incrementing selected str1 characters once.
+        // Algorithm: Incomplete: tracks source-character indices and recursively attempts exact or predecessor matches.
+        // Example: Input str1="zc",str2="ad"; Output false; Explanation: the first target character has no matching source key or predecessor.
         public boolean canMakeSubsequence(String str1, String str2) {
             Map<Character, RelativePos> map = new LinkedHashMap<>();
             for (int i = 0; i < str1.length(); i++) {

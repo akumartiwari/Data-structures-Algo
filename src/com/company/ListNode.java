@@ -21,6 +21,9 @@ class ListNode {
         this.next = next;
     }
 
+    // Problem: Rotate a linked list to the right by k positions.
+    // Algorithm: Find its length and tail, then reconnect at the length-adjusted split point.
+    // Example: Input list=[1,2,3],k=1; Output [3,1,2]; Explanation: the last node moves to the front.
     public ListNode rotateRight(ListNode head, int k) {
         if (head == null) return null;
         if (k == 0) return head;
@@ -67,6 +70,9 @@ class ListNode {
         return size;
     }
 
+    // Problem: Split a linked list into k consecutive parts with sizes differing by at most one.
+    // Algorithm: Measure the list, then detach parts using quotient-sized lengths plus leading remainder nodes.
+    // Example: Input list=[1,2,3],k=2; Output [[1,2],[3]]; Explanation: part sizes differ by one.
     public ListNode[] splitListToPartsO(ListNode root, int k) {
         ListNode[] res = new ListNode[k];
         int size = size(root);  // First you find out the size of linked list.
@@ -94,6 +100,9 @@ class ListNode {
     }
 
 
+    // Problem: Split a linked list into k consecutive parts.
+    // Algorithm: Incomplete: counts nodes and attempts quotient/remainder splitting, but its traversal/indexing is inconsistent.
+    // Example: Input list=null,k=2; Output [null,null]; Explanation: an empty list yields two empty parts.
     public ListNode[] splitListToParts(ListNode root, int k) {
         ListNode[] list = new ListNode[k];
 
@@ -153,6 +162,9 @@ class ListNode {
     }
 
 
+    // Problem: Group a linked list's odd-positioned nodes before its even-positioned nodes.
+    // Algorithm: Incomplete: alternates pointer updates by position parity, then returns the node after the odd chain.
+    // Example: Input list=[1]; Output null; Explanation: the current implementation returns odd.next.
     public ListNode oddEvenList(ListNode head) {
 
         int counter = 1;
@@ -225,6 +237,9 @@ nums[1]=1;
          */
 
 
+    // Problem: Rearrange the array into its next lexicographically greater permutation, wrapping at the maximum.
+    // Algorithm: Incomplete: swaps values using a suffix counter, then reverses the whole array in some cases.
+    // Example: Input nums=[1,2,3]; Output [2,3,1]; Explanation: the current implementation reverses the array after its swap.
     public void nextPermutation(int[] nums) {
         int elem = Integer.MIN_VALUE;
         int index = 0;
@@ -262,6 +277,9 @@ nums[1]=1;
     }
 
 
+    // Problem: Find the longest substring transformable from s to t within maxCost.
+    // Algorithm: Expand a sliding window by character-conversion cost and shrink it when over budget.
+    // Example: Input s="abcd",t="bcdf",maxCost=3; Output 3; Explanation: "abc" costs 1+1+1 and fits the budget.
     public int equalSubstringOptimal(String s, String t, int maxCost) {
         int start = 0, end = 0, currcost = 0, maxlength = 0;
         int n = s.length();
@@ -280,6 +298,9 @@ nums[1]=1;
     }
 
 
+    // Problem: Find the longest substring transformable from s to t within maxCost.
+    // Algorithm: Incomplete: builds a nonstandard per-index minimum-cost array and greedily accumulates it from the end.
+    // Example: Input s="",t="",maxCost=1; Output 0; Explanation: the implementation returns zero for empty strings.
     public int equalSubstring(String s, String t, int maxCost) {
         if (s.length() == 0 || t.length() == 0) return 0;
         if (s.length() != t.length()) return 0;

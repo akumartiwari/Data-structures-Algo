@@ -15,6 +15,9 @@ public class DigitDP {
      */
     final int mod = 1_000_000_007;
 
+    // Problem: Count stepping numbers in the inclusive range [low, high].
+    // Algorithm: Incomplete: recursion attempts to build adjacent-difference-one digits below high but does not enforce low.
+    // Example: Input low="5",high="5"; Output 5; Explanation: current recursion enumerates five digits below high and ignores low.
     public int countSteppongStone(String low, String high) {
         Map<String, Integer> dp = new HashMap<>();
         return helper(low, high, new StringBuilder(), high.length() - 1, dp);

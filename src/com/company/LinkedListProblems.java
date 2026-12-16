@@ -99,6 +99,9 @@ public class LinkedListProblems {
         return prev;
     }
 
+    // Problem: Remove each list node that has a strictly greater value somewhere to its right.
+    // Algorithm: Scan values right-to-left to mark dominated positions, then relink the retained nodes.
+    // Example: Input list=[5,2,13,3,8]; Output [13,8]; Explanation: 5,2,3 each have a greater value to their right.
     public ListNode removeNodes(ListNode head) {
 
         TreeMap<Integer, Integer> tm = new TreeMap<>();
@@ -208,6 +211,9 @@ public class LinkedListProblems {
     }
 
 
+    // Problem: Double the nonnegative integer represented by a most-significant-digit-first list.
+    // Algorithm: Convert digits to a string, multiply right-to-left with carry, then rebuild the list.
+    // Example: Input digits=[1,8,9]; Output [3,7,8]; Explanation: the represented value 189 doubles to 378.
     public ListNode doubleIt(ListNode head) {
 
         StringBuilder sb = new StringBuilder();
@@ -257,6 +263,9 @@ public class LinkedListProblems {
     }
 
 
+    // Problem: Find the smallest absolute difference between values at indices at least x apart.
+    // Algorithm: Maintain eligible suffix values in a TreeMap and check the nearest floor and ceiling.
+    // Example: Input nums=[4,3,2,4],x=2; Output 0; Explanation: equal 4s occur at indices 0 and 3.
     public int minAbsoluteDifference(List<Integer> nums, int x) {
 
         TreeMap<Integer, Integer> freq = new TreeMap<>();
@@ -278,5 +287,3 @@ public class LinkedListProblems {
 
 
 }
-
-

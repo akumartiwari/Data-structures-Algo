@@ -21,12 +21,17 @@ public class GCD {
                  so false is returned.
 
      */
+    // Algorithm: Strip factors of two; the target is reachable exactly when the odd parts have gcd 1.
+    // Example: Input target=(6,9); Output false; Explanation: the odd parts have gcd 3, not 1.
     public boolean isReachable(int targetX, int targetY) {
         while (targetX % 2 == 0) targetX /= 2;
         while (targetY % 2 == 0) targetY /= 2;
         return _gcd(targetX, targetY) == 1;
     }
 
+    // Problem: Find the greatest common divisor of two integers.
+    // Algorithm: Apply Euclid's recurrence until the second operand is zero.
+    // Example: Input a=12,b=18; Output 6; Explanation: 6 is the greatest common divisor of both values.
     public long _gcd(long a, long b) {
         if (b == 0) return a;
         return _gcd(b, a % b);

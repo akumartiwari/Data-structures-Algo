@@ -49,6 +49,9 @@ public class DP {
         return dp[n - 1];
     }
 
+    // Problem: Find the maximum sum of a positive, nondecreasing subsequence of length k.
+    // Algorithm: Recursively include or skip each eligible value while tracking the prior value and best sum.
+    // Example: Input nums=[1,2,3],k=2; Output 5; Explanation: subsequence [2,3] is valid and sums to 5.
     public static long maximumSum(ArrayList<Integer> nums, int k) {
         maxSum = Long.MIN_VALUE;
 
@@ -80,6 +83,9 @@ public class DP {
         } else sub(nums, k, ind + 1, sum, prev);
     }
 
+    // Problem: Find the maximum sum of a positive, nondecreasing subsequence of length k.
+    // Algorithm: Use a DP table indexed by ending position and subsequence length to extend valid subsequences.
+    // Example: Input nums=[1,2,3],k=2; Output 5; Explanation: subsequence [2,3] is valid and sums to 5.
     public static long maximumSumOptimised(ArrayList<Integer> nums, int k) {
 
         int n = nums.size();
@@ -212,6 +218,9 @@ public class DP {
     }
 
 
+    // Problem: Maximize the number of deletions by repeatedly removing a prefix matching the following substring.
+    // Algorithm: Memoize the best deletion count from each index and test equal adjacent substring pairs.
+    // Example: Input s="abcabc"; Output 2; Explanation: the equal "abc" prefixes permit one deletion before the final suffix.
     public int deleteString(String s) {
         dp = new Integer[s.length()];
         return helper(s.toCharArray(), 0);
@@ -317,6 +326,9 @@ public class DP {
 
     //TODO:TLE
     class Solution {
+        // Problem: Count distributions of n candies among three children with each count at most limit.
+        // Algorithm: Incomplete/TLE: memoized recursion tries each feasible amount for the current child.
+        // Example: Input n=3,limit=2; Output 7; Explanation: seven ordered triples in [0,2] sum to 3.
         public int distributeCandies(int n, int limit) {
             int[][] dp = new int[n + 1][4];
             for (int[] d : dp) Arrays.fill(d, -1);
@@ -944,6 +956,9 @@ public class DP {
 
     }
 
+    // Problem: Count k-step walks from startPos to endPos when each step moves one position left or right.
+    // Algorithm: Memoize recursive left/right choices by position and remaining steps.
+    // Example: Input startPos=1,endPos=2,k=3; Output 3; Explanation: two right steps and one left step can be ordered three ways.
     public int numberOfWays(int startPos, int endPos, int k) {
         sp = startPos;
         op = k;
@@ -975,6 +990,9 @@ public class DP {
         return dp[newPos][k] = (left + right) % mod;
     }
 
+    // Problem: Count top-left to bottom-right grid paths whose cell-value sum is divisible by k.
+    // Algorithm: Memoize paths by cell and accumulated sum remainder, moving only up or left.
+    // Example: Input grid=[[1,2],[3,4]],k=2; Output 1; Explanation: only the path with sum 8 is divisible by 2.
     public int numberOfPaths(int[][] grid, int k) {
         m = grid.length;
         n = grid[0].length;
@@ -1147,6 +1165,9 @@ public class DP {
         return cpDP[src][k] = max;
     }
 
+    // Problem: Find the cheapest flight from src to dst using at most K stops.
+    // Algorithm: Build an adjacency map and memoize recursive minimum costs by city and remaining edges.
+    // Example: Input n=3,flights=[[0,1,100],[1,2,100],[0,2,500]],src=0,dst=2,K=1; Output 200; Explanation: the two-flight route is cheapest.
     public int findCheapestPrice(int n, int[][] flights, int src, int dst, int K) {
         map = new HashMap<>();
         cpDP = new Integer[n + 1][K + 2];
@@ -1158,6 +1179,9 @@ public class DP {
         return temp >= 1000_000_00 ? -1 : temp;
     }
 
+    // Problem: Find the maximum number of equal-sum components obtainable by cutting tree edges.
+    // Algorithm: Incomplete: initializes the helper's current and expected sums to zero, causing an immediate return.
+    // Example: Input nums=[2,3],edges=[[0,1]]; Output 1; Explanation: the helper returns early before checking the invalid cut.
     public int componentValue(int[] nums, int[][] edges) {
 
         Map<Integer, List<Integer>> graph = new HashMap<>();
@@ -1339,6 +1363,9 @@ public class DP {
         return ans;
     }
 
+    // Problem: Count binary strings with lengths in [low, high], formed by appending zero- or one-blocks.
+    // Algorithm: Recursively append either block and memoize counts by the current string length.
+    // Example: Input low=1,high=1,zero=1,one=1; Output 2; Explanation: strings "0" and "1" each have allowed length.
     public int countGoodStrings(int low, int high, int zero, int one) {
         String z = str('0', zero);
         String o = str('1', one);
@@ -1525,6 +1552,9 @@ It can be proven that there are no more than 3 square-free subsets in the given 
         return true;
     }
 
+    // Problem: Count ways to reach target points using each question type's bounded count.
+    // Algorithm: Memoize by remaining target and type index; try each allowed count of the current type.
+    // Example: Input target=4,types=[[2,2],[2,1]]; Output 2; Explanation: score 4 uses either two 2-point questions or two 1-point plus one 2-point question.
     public int waysToReachTarget(int target, int[][] types) {
         int[][] dp = new int[target + 1][types.length + 1];
         for (int[] d : dp) Arrays.fill(d, -1);
@@ -1619,6 +1649,9 @@ It can be proven that there are no more than 3 square-free subsets in the given 
         return dp[idx] = res;
     }
 
+    // Problem: Minimize characters left unused when splitting s into dictionary words and extra characters.
+    // Algorithm: Memoize each suffix's minimum cost, testing every next substring against a dictionary set.
+    // Example: Input s="leetscode",dictionary=["leet","code"]; Output 1; Explanation: only the 's' is unused.
     public int minExtraChar(String s, String[] dictionary) {
         int[] dp = new int[s.length() + 1];
         Arrays.fill(dp, -1);
@@ -1626,6 +1659,9 @@ It can be proven that there are no more than 3 square-free subsets in the given 
         return func(0, s, st, dp);
     }
 
+    // Problem: Find the maximum jumps from the first to last index with each value difference at most target.
+    // Algorithm: Memoize a depth-first search over later indices reachable from the current value.
+    // Example: Input nums=[1,3,6,4,1,2],target=2; Output 3; Explanation: indices 0->1->3->5 form three valid jumps.
     public int maximumJumps(int[] nums, int target) {
         int[] dp = new int[nums.length];
         Arrays.fill(dp, Integer.MIN_VALUE);
@@ -1712,6 +1748,9 @@ It can be proven that there are no more than 3 square-free subsets in the given 
         return dp[ind][choice] = maxLen;
     }
 
+    // Problem: Maximize the selected subsequence sum, paying x when consecutive selected values change parity.
+    // Algorithm: Memoize take/skip choices by index and the parity of the last selected value.
+    // Example: Input nums=[2,3,6,1,9,2],x=5; Output 13; Explanation: selected [2,6,1,9] sums to 18 with one penalty of 5.
     public long maxScore(int[] nums, int x) {
         long[][] dp = new long[nums.length][2];
         for (long[] d : dp) Arrays.fill(d, -1L);
@@ -1738,6 +1777,9 @@ It can be proven that there are no more than 3 square-free subsets in the given 
         return dp[ind][parity] = max;
     }
 
+    // Problem: Maximize the sum robbed from nonadjacent houses in a line.
+    // Algorithm: Memoize recursive take/skip choices, starting from either of the first two houses.
+    // Example: Input nums=[2,7,9,3,1]; Output 12; Explanation: houses with values 2,9,1 are nonadjacent and total 12.
     public int rob(int[] nums) {
         int[] dp = new int[nums.length];
         Arrays.fill(dp, -1);
@@ -1796,6 +1838,9 @@ It can be proven that there are no more than 3 square-free subsets in the given 
         return false;
     }
 
+    // Problem: Count assignments of distinct hats so every person receives a preferred hat.
+    // Algorithm: Process hats with a bitmask of assigned people and accumulate assignment counts.
+    // Example: Input hats=[[1],[2]]; Output 1; Explanation: each person has one distinct preferred hat.
     public int numberWaysTopDown(List<List<Integer>> hats) {
         int n = hats.size();
         int[] dp = new int[1 << n]; // {mask of selected person, ways}
@@ -1854,6 +1899,9 @@ It can be proven that there are no more than 3 square-free subsets in the given 
     }
 
 
+    // Problem: Count assignments of distinct hats so every person receives a preferred hat.
+    // Algorithm: Memoize DFS choices by hat number and bitmask of people already assigned.
+    // Example: Input hats=[[1],[2]]; Output 1; Explanation: each person has one distinct preferred hat.
     public int numberWaysRecursive(List<List<Integer>> hats) {
         int n = hats.size();
         Integer[][] dp = new Integer[41][1 << 10]; // {Pair(cap, mask of selected person), ways}
@@ -1962,6 +2010,9 @@ It can be proven that there are no more than 3 square-free subsets in the given 
     }
 
 
+    // Problem: Count ways to roll n k-sided dice to obtain target.
+    // Algorithm: Memoize by remaining dice and sum, trying each face value for the next die.
+    // Example: Input n=2,k=6,target=7; Output 6; Explanation: the ordered face pairs (1,6) through (6,1) sum to 7.
     public int numRollsToTarget(int n, int k, int target) {
         int[][] dp = new int[target + 1][n + 1];
         for (int[] d : dp) Arrays.fill(d, -1);
@@ -2208,6 +2259,9 @@ It can be proven that there are no more than 3 square-free subsets in the given 
             return sb.toString();
         }
 
+        // Problem: Minimize run-length encoded string length after deleting at most k characters.
+        // Algorithm: Incomplete/TLE: memoized backtracking tries deletion positions and compresses the remaining string.
+        // Example: Input s="a",k=0; Output 1; Explanation: the unchanged one-character string compresses to length 1.
         public int getLengthOfOptimalCompression(String s, int k) {
             Map<String, Integer> dp = new HashMap<>();
             // If all characters are unique then return s.length()-k;
@@ -2257,6 +2311,9 @@ It can be proven that there are no more than 3 square-free subsets in the given 
     class SolutionMinDifference {
         Set<List<Integer>> ans = new HashSet<>();
 
+        // Problem: List the positive divisors of n.
+        // Algorithm: Scan through sqrt(n), adding each divisor and its paired quotient.
+        // Example: Input n=6; Output [1,6,2,3]; Explanation: each divisor is paired with its quotient.
         public int[] printDivisors(int n) {
             // Note that this loop runs till square root
 
@@ -2277,6 +2334,9 @@ It can be proven that there are no more than 3 square-free subsets in the given 
             return list.stream().mapToInt(x -> x).toArray();
         }
 
+        // Problem: Choose k factors whose product is n and whose maximum-minus-minimum is smallest.
+        // Algorithm: Enumerate divisor combinations by backtracking, then select a result with minimum spread.
+        // Example: Input n=2,k=1; Output [2]; Explanation: the sole factor must be 2 to produce the product.
         public int[] minDifference(int n, int k) {
             int[] candidates = printDivisors(n);
             Arrays.sort(candidates);

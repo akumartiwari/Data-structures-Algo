@@ -4,6 +4,9 @@ import java.util.*;
 
 public class MonotonicStack {
 
+    // Problem: Check whether every opening bracket in s is correctly closed and nested.
+    // Algorithm: Push opening brackets and match each closing bracket against the stack top.
+    // Example: Input s="([])"; Output true; Explanation: each closing bracket matches the latest opening bracket.
     public boolean isBalanced(String s) {
         if (s.isEmpty()) return true;
         Stack<Character> stk = new Stack<>();
@@ -194,6 +197,9 @@ public class MonotonicStack {
     class Solution {
         private static final int mod = 1000000007;
 
+        // Problem: Maximize subarray sum multiplied by that subarray's minimum value.
+        // Algorithm: Incomplete/TODO: uses prefix sums and a monotonic stack to evaluate candidate spans.
+        // Example: Input nums=[1]; Output 1; Explanation: the sole subarray has sum and minimum both equal to 1.
         public int maxSumMinProduct(int[] nums) {
             int ind = 0;
             int[] pref_sum = new int[nums.length];
@@ -218,6 +224,9 @@ public class MonotonicStack {
     }
 
     //Use monotonic stack
+    // Problem: Maximize the sum of a mountain-shaped array bounded by maxHeights.
+    // Algorithm: Incomplete placeholder: currently returns zero without processing the input.
+    // Example: Input maxHeights=[5,3,4]; Output 0; Explanation: the placeholder does not process the heights.
     public long maximumSumOfHeights(List<Integer> maxHeights) {
         return 0L;
     }

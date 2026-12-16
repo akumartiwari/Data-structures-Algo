@@ -16,6 +16,9 @@ public class ATM {
         notes.put(500, 0L);
     }
 
+    // Problem: Add the supplied counts of each denomination to the ATM.
+    // Algorithm: Traverse denominations in ascending order and accumulate their counts.
+    // Example: Input counts=[1,0,0,0,0]; Output one 20-unit note available; Explanation: the first count adds one note.
     public void deposit(int[] banknotesCount) {
         int idx = 0;
         for (Map.Entry<Integer, Long> entry : notes.entrySet()) {
@@ -23,6 +26,9 @@ public class ATM {
         }
     }
 
+    // Problem: Withdraw an amount using the available banknotes, or report failure.
+    // Algorithm: Greedily try largest denominations first and commit counts only if the amount is exact.
+    // Example: Input amount=20 with one 20-unit note; Output [1,0,0,0,0]; Explanation: the exact amount uses that note.
     public int[] withdraw(int amount) {
         int[] ans = new int[5];
         int idx = 4;

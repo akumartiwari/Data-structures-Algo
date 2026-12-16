@@ -5,6 +5,9 @@ import java.util.stream.Collectors;
 
 class CombinationSum {
     // TC = O(2^n), SC = O(2^n)
+    // Problem: Return combinations summing to target, reusing each candidate any number of times.
+    // Algorithm: Sort candidates and backtrack from the current index, pruning sums above target.
+    // Example: Input candidates=[2,3],target=5; Output [[2,3]]; Explanation: 2+3 reaches the target.
     public List<List<Integer>> combinationSum(int[] candidates, int target) {
         Arrays.sort(candidates);
         List<List<Integer>> ans = new ArrayList<>();
@@ -30,6 +33,9 @@ class CombinationSum {
         }
     }
 
+    // Problem: Return unique combinations summing to target, using each candidate at most once.
+    // Algorithm: Backtrack with increasing indices and deduplicate completed combinations with a set.
+    // Example: Input candidates=[1,1,2],target=3; Output [[1,2]]; Explanation: each selected value is used once.
     public List<List<Integer>> combinationSum2(int[] candidates, int target) {
         // Arrays.sort(candidates);
         Set<List<Integer>> ans = new HashSet<>();

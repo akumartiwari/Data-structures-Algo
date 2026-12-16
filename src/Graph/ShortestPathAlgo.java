@@ -92,7 +92,9 @@ public class ShortestPathAlgo {
     The total importance of all roads is 6 + 9 + 8 + 7 + 7 + 6 = 43.
     It can be shown that we cannot obtain a greater total importance than 43.=
     */
-    //Author: Anand
+    // Problem: Assign city values to maximize the total importance of all roads.
+    // Algorithm: Rank cities by degree, assign larger values to higher-degree cities, then sum endpoint values per road.
+    // Example: Input n=5, roads=[[0,1],[1,2],[2,3],[0,2],[1,3],[2,4]]; Output=43; Explanation: Assigning highest values to highest-degree cities makes the road contributions sum to 43.
     // TC = O(nlogn)
     public long maximumImportance(int n, int[][] roads) {
         Map<Integer, Integer> nodesConnectedCount = new HashMap<>();

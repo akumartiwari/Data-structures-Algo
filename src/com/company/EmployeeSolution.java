@@ -135,6 +135,9 @@ Output: [1,2,2,3,5,6]
         System.out.println(relocateMarbles(nums, moveFrom, moveTo));
     }
 
+    // Problem: Find the maximum contiguous-subarray sum, allowing an empty result.
+    // Algorithm: Use Kadane's running sum, resetting it when it becomes negative.
+    // Example: Input arr=[-2,-1]; Output 0; Explanation: the running sum resets below zero and the empty result is allowed.
     public static int maxSum(int[] arr) {
         int n = arr.length;
         if (n == 0) return 0;
@@ -165,6 +168,8 @@ Output: [1,2,2,3,5,6]
     */
     // TC = O(n)
     // Author: Anand
+    // Algorithm: Count zeros in each window whose length equals the number of ones; also scan a doubled array for circular windows.
+    // Example: Input nums=[0,1,0,1,1,0,0]; Output 1; Explanation: a length-three window contains one zero.
     public static int minSwaps(int[] nums) {
         int n = nums.length;
 
@@ -210,6 +215,9 @@ Output: [1,2,2,3,5,6]
     }
 
     // function to sort hashmap by values
+    // Problem: Return a map's entries ordered by descending value.
+    // Algorithm: Stream-sort entries by value and collect them into an insertion-ordered map.
+    // Example: Input map={a:2,b:1}; Output {a=2,b=1}; Explanation: entries are ordered by descending value.
     public static HashMap<String, Integer> sortByValue(Map<String, Integer> hm) {
         HashMap<String, Integer> temp = hm.entrySet().stream().sorted((i1, i2) -> i2.getValue().compareTo(i1.getValue())).collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue, (e1, e2) -> e1, LinkedHashMap::new));
 
@@ -223,6 +231,9 @@ Output: [1,2,2,3,5,6]
         return _gcd(b, a % b);
     }
 
+    // Problem: Find the longest subarray whose adjacent differences alternate +1 and -1.
+    // Algorithm: Try each start and extend while the expected difference alternates.
+    // Example: Input nums=[2,3,4,3,4]; Output 4; Explanation: differences +1,-1,+1 form a length-four subarray.
     public static int alternatingSubarray(int[] nums) {
 
         int max = -1;
@@ -244,6 +255,9 @@ Output: [1,2,2,3,5,6]
         return max == 1 ? Math.negateExact(max) : max;
     }
 
+    // Problem: Relocate all marbles at each source position to its paired destination.
+    // Algorithm: Track position multiplicities in a sorted map and apply each move in order.
+    // Example: Input nums=[1,6],moveFrom=[1],moveTo=[2]; Output [2,6]; Explanation: the marble at 1 moves to 2.
     public static List<Integer> relocateMarbles(int[] nums, int[] moveFrom, int[] moveTo) {
         TreeMap<Integer, Integer> tm = new TreeMap();
         for (int num : nums) tm.put(num, tm.getOrDefault(num, 0) + 1);
@@ -381,6 +395,9 @@ Output: [1,2,2,3,5,6]
         return (c >= zero && c <= nine) || c == '.';
     }
 
+    // Problem: Cover every 'X' in s using the fewest operations, each covering three consecutive characters.
+    // Algorithm: Scan left-to-right and skip three positions whenever an uncovered X is found.
+    // Example: Input s="XXOX"; Output 2; Explanation: each operation covers one encountered X and skips three positions.
     public int minimumMoves(String s) {
         int n = s.length(), cnt = 0;
         for (int i = 0; i < n; ) {
@@ -393,6 +410,9 @@ Output: [1,2,2,3,5,6]
     }
 
     // KADAN's ALGO
+    // Problem: Find the maximum sum of a nonempty contiguous subarray.
+    // Algorithm: Kadane's scan tracks the best sum ending at each position and the global maximum.
+    // Example: Input nums=[-2,1,-3,4,-1,2,1,-5,4]; Output 6; Explanation: [4,-1,2,1] has the greatest sum.
     public int maxSubArray(int[] nums) {
         int n = nums.length;
         int max_sum_so_far = Integer.MIN_VALUE, max_ending_here = 0;
@@ -405,6 +425,9 @@ Output: [1,2,2,3,5,6]
         return max_sum_so_far;
     }
 
+    // Problem: Determine whether nums can be split into two nonempty parts with equal averages.
+    // Algorithm: Try feasible subset lengths and memoize take/skip searches for the required subset sum.
+    // Example: Input nums=[1,2,3,4,5,6,7,8]; Output true; Explanation: subset [1,8] has the array's average.
     public boolean splitArraySameAverage(int[] nums) {
         int n = nums.length, total = 0;
         for (int i = 0; i < n; i++) total += nums[i];
@@ -479,6 +502,9 @@ Output: [1,2,2,3,5,6]
 
     }
 
+    // Problem: Count tree nodes whose removal produces a maximum product of component sizes.
+    // Algorithm: DFS computes subtree sizes and multiplies child sizes by the remaining-node count.
+    // Example: Input parents=[-1,2,0,2,0]; Output 3; Explanation: three nodes tie for the greatest component-size product.
     public int countHighestScoreNodes(int[] parents) {
         int n = parents.length;
         // create an adjacancy list of edges of each vertex
@@ -557,6 +583,9 @@ Output: [1,2,2,3,5,6]
         }
     }
 
+    // Problem: Sum the number of vowel occurrences over all substrings of word.
+    // Algorithm: Each vowel at index i contributes (i+1) times the number of suffixes starting after i.
+    // Example: Input word="aba"; Output 6; Explanation: each 'a' occurs in three substrings.
     public long countVowels(String word) {
         long n = word.length();
         long ans = 0;
@@ -586,6 +615,9 @@ Output: [1,2,2,3,5,6]
     // TC = O(2n) + O(2n)
     // Sliding window approach
     // We have found the  count of vowels <= k and then substracted vowels <= k to get vowels == k
+    // Problem: Count substrings containing each of the five vowels at least once and no consonants.
+    // Algorithm: Subtract counts with at most four distinct vowels from counts with at most five.
+    // Example: Input word="aeiou"; Output 1; Explanation: the full string is the only substring containing all five vowels.
     public int countVowelSubstrings(String word) {
         return cntVowelKMaxSubstrings(word, 5) - cntVowelKMaxSubstrings(word, 4);
     }
@@ -616,6 +648,9 @@ Output: [1,2,2,3,5,6]
         return cnt;
     }
 
+    // Problem: Maximize the values collected on a round trip from node 0 within maxTime.
+    // Algorithm: DFS over weighted paths, backtracking visit counts so each node's value is counted once.
+    // Example: Input values=[0,32,10,43],edges=[[0,1,10],[1,2,15],[0,3,10]],maxTime=49; Output 75; Explanation: 0-3-0-1-0 returns within the limit.
     public int maximalPathQuality(int[] values, int[][] edges, int maxTime) {
         int n = values.length;
         int[] vis = new int[n];
@@ -1079,6 +1114,9 @@ Output: [1,2,2,3,5,6]
         return maxi * maxi;
     }
 
+    // Problem: Find every recipe constructible from initial supplies and other recipes.
+    // Algorithm: Process available ingredients in a queue and enqueue a recipe when all its ingredients are seen.
+    // Example: Input recipes=["bread"],ingredients=[["yeast","flour"]],supplies=["yeast","flour"]; Output ["bread"]; Explanation: both ingredients are available.
     public List<String> findAllRecipes(String[] recipes, List<List<String>> ingredients, String[] supplies) {
         if (recipes == null || recipes.length == 0 || ingredients == null || ingredients.size() == 0 || supplies == null || supplies.length == 0 || recipes.length != ingredients.size())
             return new ArrayList<>();
@@ -1121,11 +1159,17 @@ Output: [1,2,2,3,5,6]
     }
 
     // ArrayDeque based approach
+    // Problem: Find every recipe constructible from initial supplies and other recipes.
+    // Algorithm: Incomplete placeholder: currently returns an empty list without processing its inputs.
+    // Example: Input recipes=["bread"],ingredients=[["yeast","flour"]],supplies=["yeast","flour"]; Output []; Explanation: the placeholder returns an empty list.
     public List<String> findAllRecipesV1(String[] recipes, List<List<String>> ingredients, String[] supplies) {
         List<String> result = new ArrayList<>();
         return result;
     }
 
+    // Problem: Check whether every empty grid cell can be covered by nonoverlapping stamps.
+    // Algorithm: Incomplete placeholder: currently returns false without examining the grid.
+    // Example: Input grid=[[0]],stampHeight=1,stampWidth=1; Output false; Explanation: the placeholder always returns false.
     public boolean possibleToStamp(int[][] grid, int stampHeight, int stampWidth) {
         return false;
     }
@@ -1212,6 +1256,9 @@ Output: [1,2,2,3,5,6]
         return lp;
     }
 
+    // Problem: Check whether each matrix row and column contains every value from 1 through n exactly once.
+    // Algorithm: Incomplete: checks only row membership, not duplicates or columns.
+    // Example: Input matrix=[[1,2],[1,2]]; Output true; Explanation: repeated rows pass because only row membership is checked.
     public boolean checkValid(int[][] matrix) {
         int n = matrix.length;
         HashMap<Integer, Boolean> map = new HashMap<>();

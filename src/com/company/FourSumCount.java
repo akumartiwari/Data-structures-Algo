@@ -4,6 +4,9 @@ import java.util.HashMap;
 
 class FourSumCount {
 
+    // Problem: Count quadruples with one value from each array whose sum is zero.
+    // Algorithm: Count pair sums from two arrays, then look up complementary sums from the other two.
+    // Example: Input arrays=[1,2],[-2,-1],[-1,2],[0,2]; Output 2; Explanation: two quadruples sum to zero.
     public int fourSumCount(int[] nums1, int[] nums2, int[] nums3, int[] nums4) {
         int n = nums1.length;
         if (n == 1) {

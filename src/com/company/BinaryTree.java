@@ -40,6 +40,9 @@ public class BinaryTree {
     }
 
     // Author: Anand
+    // Problem: Find the longest path between any two nodes in a binary tree.
+    // Algorithm: Recursively compute subtree heights and compare each node's through-path with child diameters.
+    // Example: Input tree=[1,2,3]; Output 2; Explanation: the path 2-1-3 has two edges.
     public int diameterOfBinaryTree(TreeNode root) {
         int ans = 0;
         if (root == null) return 0;
@@ -59,6 +62,9 @@ public class BinaryTree {
     // Author: Anand
     int ans = 0;
 
+    // Problem: Find the longest path between any two nodes in an N-ary tree.
+    // Algorithm: Compute each node's two greatest child heights and update the best path through that node.
+    // Example: Input root has children 2,3 and 2 has child 4; Output 3; Explanation: path 4-2-root-3 has three edges.
     public int diameter(Node root) {
         if (root == null || root.children.size() == 0) return 0;
         maxDiamterNArray(root);
@@ -290,6 +296,9 @@ public class BinaryTree {
         preorder(root.right, tm);
     }
 
+    // Problem: For each query, find the greatest tree value <= it and the least value >= it.
+    // Algorithm: Traverse values into an ordered map, then use floorKey and ceilingKey for each query.
+    // Example: Input BST=[2,4,6],queries=[5]; Output [[4,6]]; Explanation: 4 and 6 bracket 5.
     public List<List<Integer>> closestNodes(TreeNode root, List<Integer> queries) {
         List<List<Integer>> ans = new ArrayList<>();
         TreeMap<Integer, Integer> tm = new TreeMap();
@@ -310,4 +319,3 @@ public class BinaryTree {
 
 
 }
-

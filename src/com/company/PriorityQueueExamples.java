@@ -226,6 +226,9 @@ public class PriorityQueueExamples {
         return room;
     }
 
+    // Problem: Find the minimum number of groups needed so intervals in each group do not overlap.
+    // Algorithm: Sort intervals and reuse a priority-queue group whose current end is before the next start.
+    // Example: Input intervals=[[1,5],[2,6],[7,10]]; Output 2; Explanation: the first two overlap and the third reuses a group.
     public int minGroups(int[][] intervals) {
 
         Arrays.sort(intervals, (a, b) -> {

@@ -17,6 +17,9 @@ public class ConcurrentMap {
      - In case of CopyOnWriteArrayList, iterator doesn’t accommodate the changes in the list and works on the original list.
 
      */
+    // Problem: Simulate how many people know a secret after n days, given sharing delay and forgetting time.
+    // Algorithm: Incomplete: tracks active day windows in a concurrent map, but generated person IDs overwrite one another.
+    // Example: Input n=1,delay=2,forget=4; Output 1; Explanation: only the initial person remains in the map.
     public int peopleAwareOfSecret(int n, int delay, int forget) {
         final int mod = 1_000_000_007;
 

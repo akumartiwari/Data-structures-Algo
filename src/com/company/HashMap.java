@@ -26,6 +26,9 @@ public class HashMap {
      */
 
     //TC = O(nlogn)
+    // Problem: For each index, sum distances to all other indices holding the same value.
+    // Algorithm: Group indices by value, store cumulative index sums, and use each group's position prefix data.
+    // Example: Input nums=[1,3,1,1,2]; Output [5,0,3,4,0]; Explanation: each position sums distances to matching values.
     public long[] distance(int[] nums) {
 
         TreeMap<Integer, TreeMap<Integer, Long>> freq = new TreeMap<>(); // element, {index, ps of remaining indexes}
@@ -64,6 +67,9 @@ public class HashMap {
 
     //TC = O(N)
     // HashMap Beats 100%
+    // Problem: For each index, sum distances to all other indices holding the same value.
+    // Algorithm: Track left/right index sums and counts per value while scanning the array twice.
+    // Example: Input arr=[1,3,1,1,2]; Output [5,0,3,4,0]; Explanation: left and right index contributions sum per value.
     public long[] distanceOptimised(int[] arr) {
         Map<Long, long[]> map = new java.util.HashMap<>();
         // [0] -> sum of indices at left of i

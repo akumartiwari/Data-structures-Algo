@@ -98,6 +98,9 @@ public class SlidingWindow {
     }
 
 
+    // Problem: Count subarrays whose maximum and minimum values differ by at most two.
+    // Algorithm: Maintain a sliding window and a TreeMap of current values to query its extremes.
+    // Example: Input nums=[5,4,2,4]; Output 8; Explanation: eight contiguous ranges have max-min at most two.
     public long continuousSubarrays(int[] nums) {
         long cnt = 0L;
         int smallest = Integer.MAX_VALUE, largest = Integer.MIN_VALUE;
@@ -150,6 +153,9 @@ public class SlidingWindow {
         return cnt;
     }
 
+    // Problem: Find the shortest subarray summing to target in the infinite repetition of nums.
+    // Algorithm: Search a doubled array for the target remainder, then add whole-array repetitions.
+    // Example: Input nums=[1,2,3],target=5; Output 2; Explanation: [2,3] is the shortest matching segment.
     public int minSizeSubarray(int[] nums, int target) {
 
         int ts = Arrays.stream(nums).sum();
@@ -173,6 +179,9 @@ public class SlidingWindow {
 
     //TODO: complete
     class Solution {
+        // Problem: Maximize the frequency of one value after changing each number by at most k.
+        // Algorithm: Incomplete/TODO: sorts the values and starts a window but has not implemented the result logic.
+        // Example: Input nums=[1,2,3],k=1; Output 0; Explanation: the unfinished method returns its initialized length.
         public int maximumBeauty(int[] nums, int k) {
             int maxLen = 0, len = 0;
             Arrays.sort(nums);
@@ -212,6 +221,9 @@ public class SlidingWindow {
 
     int MOD = (int) (1e9 + 7);
 
+    // Problem: Count substrings containing only one repeated character.
+    // Algorithm: Track the current equal-character run and add its length at each position.
+    // Example: Input s="abbccc"; Output 10; Explanation: the equal-character runs contribute 1+3+6 substrings.
     public int countHomogenous(String s) {
         int cnt = 0;
         for (int i = 0, j = 0; i < s.length(); ++i) {
@@ -221,6 +233,9 @@ public class SlidingWindow {
         return cnt;
     }
 
+    // Problem: Count substrings consisting only of the character '1'.
+    // Algorithm: Track each run of equal characters and add its current length when the character is '1'.
+    // Example: Input s="101"; Output 2; Explanation: each isolated '1' forms one all-ones substring.
     public int numSub(String s) {
         int cnt = 0;
         for (int i = 0, j = 0; i < s.length(); ++i) {
@@ -230,6 +245,9 @@ public class SlidingWindow {
         return cnt;
     }
 
+    // Problem: Sum (maximum - minimum) over every subarray; despite its name, this does not sum minima.
+    // Algorithm: Enumerate every subarray while maintaining its running maximum and minimum.
+    // Example: Input nums=[1,2,3]; Output 4; Explanation: its subarray (max-min) totals are 0,1,2,0,1,0.
     public int sumSubarrayMins(int[] nums) {
         int sum = 0;
         for (int i = 0; i < nums.length; i++) {
@@ -245,6 +263,9 @@ public class SlidingWindow {
     }
 
 
+    // Problem: Find the maximum sum among contiguous strictly ascending runs.
+    // Algorithm: Accumulate the current run and update the best total whenever the order breaks.
+    // Example: Input nums=[10,20,30,5,10,50]; Output 65; Explanation: the final ascending run sums to 65.
     public int maxAscendingSum(int[] nums) {
         int max = 0, sum = 0;
         for (int i = 0; i < nums.length; ++i) {
@@ -262,6 +283,9 @@ public class SlidingWindow {
     }
 
 
+    // Problem: Find the longest substring consisting of one repeated character.
+    // Algorithm: Track the start of each equal-character run and keep the greatest run length.
+    // Example: Input s="leetcode"; Output 2; Explanation: the longest same-character run is "ee".
     public int maxPower(String s) {
         int max = 0;
         for (int i = 0, j = 0; i < s.length(); ++i) {
@@ -271,6 +295,9 @@ public class SlidingWindow {
         return max;
     }
 
+    // Problem: Count contiguous subarrays whose least common multiple equals k.
+    // Algorithm: Extend each start position, update the LCM, and stop extending once it exceeds k.
+    // Example: Input nums=[3,6,2,7,1],k=6; Output 4; Explanation: four subarrays have LCM 6.
     public int subarrayLCM(int[] nums, int k) {
         int cnt = 0;
         int lcm = -1;
@@ -320,6 +347,9 @@ public class SlidingWindow {
         return cnt;
     }
 
+    // Problem: Find the greatest sum of a length-k subarray with all distinct values.
+    // Algorithm: Maintain a sliding window, value frequencies, and its running sum.
+    // Example: Input nums=[1,5,4,2,9,9,9],k=3; Output 15; Explanation: [4,2,9] is distinct and sums to 15.
     public long maximumSubarraySum(int[] nums, int k) {
         long sum = 0L;
         boolean duplicate = false;

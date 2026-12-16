@@ -182,6 +182,9 @@ public class BinarySearch {
      * Space: O(log(9999)) — for the visited set
      * ──────────────────────────────────────────────────────────────────
      */
+    // Problem: Find the smallest k for which splitting each value into ceil(value/k) parts uses at most k² parts.
+    // Algorithm: Binary-search k and use possible to check the required total part count.
+    // Example: Input nums=[1,2,3]; Output 2; Explanation: k=2 needs four parts, within its limit of four.
     public int minimumK(int[] nums) {
         int low = 1;
         int high = 9999;
@@ -201,6 +204,9 @@ public class BinarySearch {
         return res;
     }
 
+    // Problem: Check whether k=val can split all array values into at most val² parts.
+    // Algorithm: Sum ceil(arr[i] / val) across the array and compare that count with val².
+    // Example: Input val=2,n=2,arr=[3,4]; Output true; Explanation: ceil(3/2)+ceil(4/2)=4=val².
     public boolean possible(int val, int n, int[] arr) {
         long op = 0;
         for (int i = n - 1; i >= 0; i--) {
@@ -240,6 +246,9 @@ public class BinarySearch {
      * ──────────────────────────────────────────────────────────────────
      */
     // Author: Anand
+    // Problem: Find the maximum equal candy amount assignable to k children.
+    // Algorithm: Incomplete: binary-searches a zero-filled array instead of copying the supplied candy piles into it.
+    // Example: Input candies=[5,8,6],k=3; Output 0; Explanation: the wrapper checks its zero-filled array (incomplete).
     public int maximumCandies(int[] candies, long k) {
         int n = candies.length;
         long max = Arrays.stream(candies).asLongStream().max().orElse(0);
@@ -247,6 +256,9 @@ public class BinarySearch {
         return (int) binarySearch(n, k, arr, max);
     }
 
+    // Problem: Find the greatest per-child amount that can be supplied from the given piles.
+    // Algorithm: Binary-search the amount, using canDistribute to count portions from all piles.
+    // Example: Input n=3,k=3,arr=[5,8,6],max=8; Output 5; Explanation: each pile can supply one portion of size 5.
     public static long binarySearch(int n, long k, long[] arr, long max) {
         long low = 1;
         long high = max;
@@ -265,6 +277,9 @@ public class BinarySearch {
         return res;
     }
 
+    // Problem: Check whether the piles can supply val candies to each of k children.
+    // Algorithm: Sum floor(arr[i] / val) over the first n piles and compare with k.
+    // Example: Input val=5,n=3,k=3,arr=[5,8,6]; Output true; Explanation: the piles provide 1+1+1 portions.
     public static boolean canDistribute(long val, int n, long k, long[] arr) {
         if (k == 1) return true;
         long peopleServed = 0;
@@ -326,6 +341,9 @@ public class BinarySearch {
         return r;
     }
 
+    // Problem: Find the length of the longest strictly increasing subsequence.
+    // Algorithm: Maintain minimal tails and replace the first tail >= each value using lower bound.
+    // Example: Input arr=[10,9,2,5,3,7,101,18]; Output 4; Explanation: one LIS is [2,3,7,18].
     public int lengthOfLISLB(int[] arr) {
         List<Integer> lis = new ArrayList<>();
         int len = 0;
@@ -427,6 +445,9 @@ public class BinarySearch {
         return max;
     }
 
+    // Problem: Find the last cumulative-cost index whose value does not exceed num.
+    // Algorithm: Binary-search the sorted cost range and return the predecessor index when no exact fit exists.
+    // Example: Input cost=[1,3,6],num=4,range=[0,2]; Output 1; Explanation: 3 is the last cost not above 4.
     public int binarySearchCumulativeCost(long[] cost, long num, int s, int e) {
         int i = s, j = e;
         while (i < j) {

@@ -72,6 +72,9 @@ public class Matrix {
     }
 
 
+    // Problem: Maximize the matrix sum by repeatedly negating both values of adjacent cells.
+    // Algorithm: Sum absolute values, subtract twice the smallest magnitude only when negatives are odd.
+    // Example: Input matrix=[[1,-1],[-1,1]]; Output 4; Explanation: the even number of negatives permits all-positive values.
     public long maxMatrixSum(int[][] matrix) {
         int m = matrix.length;
         int n = matrix[0].length;
@@ -99,6 +102,8 @@ public class Matrix {
     - In the second query, we add 1 to every element in the submatrix with the top left corner (0, 0) and bottom right corner (1, 1).
 
      */
+    // Algorithm: Start with a zero matrix and increment every cell inside each inclusive query rectangle.
+    // Example: Input n=1,queries=[[0,0,0,0]]; Output [[1]]; Explanation: the query increments the sole cell once.
     public int[][] rangeAddQueries(int n, int[][] queries) {
         int[][] ans = new int[n][n];
 
@@ -117,6 +122,9 @@ public class Matrix {
         return ans;
     }
 
+    // Problem: For each cell, return the absolute difference between distinct diagonal values above-left and below-right.
+    // Algorithm: Collect the two diagonal sets for every cell and store the difference of their sizes.
+    // Example: Input grid=[[1,2,3],[3,1,5],[3,2,1]]; Output [[1,1,0],[1,0,1],[0,1,1]]; Explanation: each cell stores the diagonal-set size difference.
     public int[][] differenceOfDistinctValues(int[][] grid) {
 
         int m = grid.length, n = grid[0].length;

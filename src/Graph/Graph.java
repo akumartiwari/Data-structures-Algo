@@ -281,6 +281,9 @@ public class Graph {
     //Author: Anand
     private int count;
 
+    // Problem: Count unordered vertex pairs in an undirected graph that lie in different connected components.
+    // Algorithm: DFS-label components, then accumulate each component's size against all uncounted vertices.
+    // Example: Input n=4, edges=[[0,1],[2,3]]; Output=4; Explanation: Each component has size 2, yielding 2*2 cross-component pairs.
     public long countPairs(int n, int[][] edges) {
         Map<Integer, List<Integer>> graph = new HashMap<>();
 
@@ -446,6 +449,9 @@ public class Graph {
         }
     }
 
+    // Problem: Compute candidate star sums from the graph's vertices and their neighborhoods.
+    // Algorithm: For each represented vertex, sum up to k+1 largest positive values from its neighborhood plus itself; isolated vertices are skipped when edges exist.
+    // Example: Input vals=[5,4], edges=[[0,1]], k=1; Output=9; Explanation: Either endpoint is a center and can include the other vertex, totaling 5+4.
     public int maxStarSum(int[] vals, int[][] edges, int k) {
         Map<Integer, List<Integer>> adj = new HashMap<>();
         if (edges.length == 0) {
@@ -478,6 +484,9 @@ public class Graph {
         return ans;
     }
 
+    // Problem: Calculate one implementation-specific star-sum candidate.
+    // Algorithm: Take up to k+1 largest positive values from the supplied vertex list, which includes the center.
+    // Example: Input arr=[0,1], vals=[5,4], k=1; Output=9; Explanation: The queue takes both positive values (up to k+1), summing 5+4.
     private int mss(int[] arr, int[] vals, int k) {
         PriorityQueue<Integer> pq = new PriorityQueue<>(Collections.reverseOrder());
         for (int a : arr) pq.offer(vals[a]);
@@ -515,6 +524,9 @@ public class Graph {
     }
 
     // Graph based problem
+    // Problem: Count anagrams of the input string.
+    // Algorithm: Placeholder only; the current method always returns zero.
+    // Example: Input s="ab"; Output=0; Explanation: This placeholder returns zero for every input.
     public int countAnagrams(String s) {
         return 0;
     }
@@ -534,6 +546,9 @@ public class Graph {
      */
     class CountVisitedNodes {
         Map<Integer, Integer> nm = new HashMap<>();
+        // Problem: For each node in a functional graph, count distinct nodes visited before traversal repeats.
+        // Algorithm: Incomplete placeholder; it runs a fresh DFS per start but its repeat-count handling is unfinished.
+        // Example: Input edges=[0]; Output=[1]; Explanation: The sole node points to itself, so exactly one distinct node is visited.
         public int[] countVisitedNodes(List<Integer> edges) {
             int n = edges.size();
             int[] ans = new int[n];
@@ -565,6 +580,5 @@ public class Graph {
     }
 
 }
-
 
 

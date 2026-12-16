@@ -3,9 +3,9 @@ package com.company;
 import java.util.HashMap;
 
 public class ProductArrayWithoutOperator {
-    /*
-     {1, 2, 3, 4};
-     */
+    // Problem: Print each array element's product with all other elements, without division.
+    // Algorithm: Store prefix products, multiply by suffix products, and print the map values.
+    // Example: Input arr=[1,2,3]; Output prints 6,3,2; Explanation: each value is multiplied by the other two.
     public static void productArray(int[] arr) {
         int n = arr.length;
         if (n == 0) return;

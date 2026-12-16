@@ -6,6 +6,9 @@ import java.util.TreeMap;
 
 public class TreeMapExample {
 
+    // Problem: Count index pairs whose values sum to less than target.
+    // Algorithm: Incomplete: uses a TreeMap of distinct values, so repeated values are not counted with full multiplicity.
+    // Example: Input nums=[1,1,1],target=3; Output 2; Explanation: duplicate keys overwrite (correct count is 3).
     public int countPairs(List<Integer> nums, int target) {
         TreeMap<Integer, Integer> tm = new TreeMap<>(); // {element, position}
 

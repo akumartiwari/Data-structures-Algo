@@ -26,6 +26,9 @@ public class DPBFS {
 
     // TODO: Solve it again
     class WaysToArriveAtDestnation {
+        // Problem: Count the distinct shortest paths from node 0 to node n-1.
+        // Algorithm: TODO/revisit: Dijkstra relaxations track shortest-path counts; the visited cache is never set.
+        // Example: Input n=2,roads=[[0,1,1]]; Output 1; Explanation: the only route is also the shortest.
         public int countPaths(int n, int[][] roads) {
             final List<List<Node>> graph = new ArrayList<>(n);
             for (int i = 0; i < n; i++) {
@@ -69,6 +72,9 @@ public class DPBFS {
 
     }
 
+    // Problem: Find the longest path through strictly increasing matrix values, moving within rows or columns.
+    // Algorithm: Process values in ascending order and retain best path lengths for each row and column.
+    // Example: Input mat=[[3,1],[3,4]]; Output 2; Explanation: a longest increasing route is 1->4.
     public int maxIncreasingCells(int[][] mat) {
         int m = mat.length, n = mat[0].length;
 

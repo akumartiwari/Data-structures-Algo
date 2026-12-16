@@ -125,6 +125,9 @@ class UnionFind {
 }
 
 class Eulerian {
+    // Problem: Arrange directed pairs so each pair's destination is the next pair's source.
+    // Algorithm: Build directed adjacency lists and use degree imbalance to choose the Eulerian-trail endpoints.
+    // Example: Input pairs=[[1,2],[2,3]]; Output=[[1,2],[2,3]]; Explanation: The first pair's destination is the second pair's source, forming a valid trail.
     public int[][] validArrangement(int[][] pairs) {
         int n = pairs.length;
 

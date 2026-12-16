@@ -15,6 +15,9 @@ public class DynamicArray {
         this.index = count;
     }
 
+    // Problem: Append a value to the resizable integer array.
+    // Algorithm: Double the backing array when full, then write at the logical end.
+    // Example: Input capacity=2,count=0,add(7); Output logical contents [7]; Explanation: the value is stored at the first free index.
     public void add(int data) {
         // check if size of array overflows
         if (array.length == size) {
@@ -35,6 +38,9 @@ public class DynamicArray {
         size *= 2;
     }
 
+    // Problem: Insert a value at the requested index in the resizable array.
+    // Algorithm: Incomplete: grows if full, then shifts from the backing-array end with an out-of-range write.
+    // Example: Input array=[1,2,0],index=1,data=9; Output ArrayIndexOutOfBoundsException; Explanation: shifting writes past the backing array.
     public void insertAt(int data, int index) {
 
         // check if size of array overflows
@@ -133,6 +139,9 @@ public class DynamicArray {
         return new int[]{entry.getKey(), entry.getValue()};
     }
 
+    // Problem: Return the k-th smallest fraction formed by arr[i]/arr[j] for i < j.
+    // Algorithm: Incomplete: advances two pointers and records values in an insertion-ordered map rather than ordering all fractions.
+    // Example: Input arr=[1,2],k=1; Output [1,2]; Explanation: the special case returns the only possible fraction.
     public int[] kthSmallestPrimeFraction(int[] arr, int k) {
         int n = arr.length;
         int l = 0;
@@ -165,6 +174,9 @@ public class DynamicArray {
         return ans;
     }
 
+    // Problem: Find the k-th smallest value in an m-by-n multiplication table.
+    // Algorithm: Generate all table products, sort them, and select index k-1.
+    // Example: Input m=3,n=3,k=5; Output 3; Explanation: sorted products are [1,2,2,3,3,4,6,6,9].
     public int findKthNumber(int m, int n, int k) {
         int index = 0;
         int[] ans = new int[m * n];
@@ -178,6 +190,9 @@ public class DynamicArray {
         return ans[k - 1];
     }
 
+    // Problem: Find the k-th smallest value in a square matrix.
+    // Algorithm: Flatten the matrix values, sort them, and return index k-1.
+    // Example: Input matrix=[[1,5],[2,3]],k=2; Output 2; Explanation: the second value after sorting is 2.
     public int kthSmallest(int[][] matrix, int k) {
 
         int index = 0;
@@ -397,12 +412,18 @@ E
 
     }
 
+    // Problem: Count operations to make all array values equal by lowering distinct levels.
+    // Algorithm: Incomplete placeholder: currently returns zero without examining nums.
+    // Example: Input nums=[5,1,3]; Output 0; Explanation: the placeholder always returns zero.
     public int reductionOperations(int[] nums) {
 
 
         return 0;
     }
 
+    // Problem: Check whether mat can be rotated in 90-degree steps to equal target.
+    // Algorithm: Incomplete: checks cell counts and a fixed diagonal, which does not test the four rotations.
+    // Example: Input mat=[[0]],target=[[0]]; Output false; Explanation: its count check rejects this identical matrix.
     public boolean findRotation1(int[][] mat, int[][] target) {
         int countzerom = 0;
         int countonem = 0;
@@ -444,6 +465,9 @@ E
         return true;
     }
 
+    // Problem: Find the minimum flips needed to make a binary string alternating.
+    // Algorithm: Incomplete: counts equal adjacent pairs and returns that count minus one.
+    // Example: Input s="0"; Output -1; Explanation: the implementation subtracts one from a zero mismatch count.
     public int minFlips(String s) {
         char last = ' ';
         int res = 0;
@@ -570,5 +594,3 @@ Output: "23:41"
  }
 
  */
-
-

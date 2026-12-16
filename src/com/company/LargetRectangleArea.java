@@ -3,6 +3,9 @@ package com.company;
 import java.util.Stack;
 
 class LargetRectangleArea {
+    // Problem: Find the largest all-'1' rectangle in a binary matrix.
+    // Algorithm: Accumulate row-wise histogram heights and query each histogram with a monotonic stack.
+    // Example: Input matrix=[['1','0'],['1','1']]; Output 2; Explanation: the largest all-one rectangle has two cells.
     public int maximalRectangle(char[][] matrix) {
         if (matrix == null || matrix.length == 0)
             return 0;
@@ -25,6 +28,9 @@ class LargetRectangleArea {
 
     }
 
+    // Problem: Find the largest rectangle under a histogram.
+    // Algorithm: Maintain increasing bar indices and compute areas when a lower bar closes each span.
+    // Example: Input heights=[2,1,2]; Output 3; Explanation: height 1 spans all three bars.
     int largestRectangleArea(int[] heights) {
         Stack<Integer> st = new Stack<>();
         int maxArea = 0;

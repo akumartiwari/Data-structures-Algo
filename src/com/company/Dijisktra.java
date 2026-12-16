@@ -10,6 +10,9 @@ public class Dijisktra {
     // Author : Anand
     List<int[]>[] nextgraph, pregraph;
 
+    // Problem: Find the minimum combined route cost from src1 and src2 to a shared node, then to dest.
+    // Algorithm: Run Dijkstra forward from both sources and backward from dest; minimize the three distances at each node.
+    // Example: Input n=6,edges=[[0,2,2],[1,2,2],[2,5,2]],src1=0,src2=1,dest=5; Output 6; Explanation: both sources meet at 2.
     public long minimumWeight(int n, int[][] edges, int src1, int src2, int dest) {
         buildGraph(n, edges);
 
@@ -136,6 +139,8 @@ public class Dijisktra {
      */
     List<List<Integer>> graph;
 
+    // Algorithm: Compute each start node's distances, then choose the smallest index minimizing their maximum distance.
+    // Example: Input edges=[2,2,3,-1],node1=0,node2=1; Output 2; Explanation: node 2 minimizes the maximum distance.
     public int closestMeetingNode(int[] edges, int node1, int node2) {
         int n = edges.length;
         buildGraph(edges);
@@ -244,6 +249,9 @@ public class Dijisktra {
     }
 
 
+    // Problem: Find the minimum edge score on any route connecting node 1 to node n.
+    // Algorithm: Build an undirected weighted graph and propagate the minimum edge seen along paths from node 1.
+    // Example: Input n=4,edges=[[1,2,9],[2,3,6],[2,4,5],[1,4,7]]; Output 5; Explanation: route 1-2-4 includes edge score 5.
     public int minScore(int n, int[][] edges) {
 
         Map<Integer, List<Integer>> graph = new HashMap<>();
@@ -316,6 +324,9 @@ public class Dijisktra {
         // Author : Anand
         List<int[]>[] nextgraph, pregraph;
         int[] prices;
+        // Problem: Minimize total trip cost after halving prices on a set of nonadjacent tree nodes.
+        // Algorithm: Incomplete/TODO: applies a local edge-based price reduction and runs partial shortest-path logic.
+        // Example: Input n=1,edges=[],price=[2],trips=[]; Output -1; Explanation: incomplete code leaves its result unset.
         public int minimumTotalPrice(int n, int[][] edges, int[] price, int[][] trips) {
             this.prices=price;
             buildGraph(n, edges);

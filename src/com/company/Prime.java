@@ -5,8 +5,9 @@ import java.util.stream.Collectors;
 
 public class Prime {
 
-    // Write a function to return a prime or not
-    // 4 , 7, 11
+    // Problem: Determine whether n is prime.
+    // Algorithm: Incomplete: tests odd divisors only and does not handle even composites or small inputs.
+    // Example: Input n=4; Output true; Explanation: no odd divisor is tested below sqrt(4), so the even composite passes.
     public boolean isPrime(int n) {
         for (int i = 3; i < Math.sqrt(n); i += 2) {
             if (n % i == 0) return false;
@@ -14,6 +15,9 @@ public class Prime {
         return true;
     }
 
+    // Problem: Return the n-th prime number.
+    // Algorithm: Incomplete: repeatedly calls isPrime but increments the candidate before returning it.
+    // Example: Input n=1; Output 3; Explanation: after counting 2 as prime, the candidate is incremented before return.
     public int nthPrimeNumber(int n) {
         int counter = 0;
         int number = 2;
@@ -27,6 +31,9 @@ public class Prime {
         return number;
     }
 
+    // Problem: Count distinct prime factors occurring across all values in nums.
+    // Algorithm: Factor each value with smallest-prime-factor data and union the factors in a set.
+    // Example: Input nums=[2,3,6]; Output 2; Explanation: the distinct prime factors are 2 and 3.
     public int distinctPrimeFactors(int[] nums) {
         int prod = 1;
         Set<Integer> ans = new HashSet<>();
@@ -85,6 +92,9 @@ public class Prime {
     }
 
     class Solution {
+        // Problem: Return prime pairs whose sum is num.
+        // Algorithm: Build smallest-prime-factor data, collect primes, then scan pairs with two pointers.
+        // Example: Input num=10; Output [[3,7],[5,5]]; Explanation: both pairs consist of primes summing to 10.
         public List<List<Integer>> findPrimePairs(int num) {
             // smallest prime factor of i.
             int[] s = new int[num + 1];
@@ -268,6 +278,9 @@ public class Prime {
         }
     }
 
+    // Problem: Find the closest pair of primes in the inclusive range [left,right].
+    // Algorithm: Generate prime factors up to right, then scan distinct candidates for the smallest adjacent gap.
+    // Example: Input left=10,right=19; Output [11,13]; Explanation: this prime pair has the smallest gap in the range.
     public int[] closestPrimes(int left, int right) {
         int[] ans = new int[2];
         Arrays.fill(ans, -1);

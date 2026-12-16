@@ -23,6 +23,9 @@ r[0][0]=1
 r[0][1]=4
 [1,4][5,8]
  */
+    // Problem: Find the total covered length of a set of intervals.
+    // Algorithm: Sort by start and add only the part of each interval extending past the previous end.
+    // Example: Input segments=[[1,4],[2,3]]; Output 3; Explanation: the nested interval adds no new covered length.
     public static int mergeSegments(int[][] segments) {
         Arrays.sort(segments, Comparator.comparingInt(x -> x[0]));
         int result = 0;
@@ -34,6 +37,9 @@ r[0][1]=4
         return result;
     }
 
+    // Problem: Merge overlapping intervals into disjoint intervals.
+    // Algorithm: Incomplete placeholder: sorts the input but returns a zero-filled result without merging.
+    // Example: Input segments=[[1,3],[2,4]]; Output [[0,0],[0,0]]; Explanation: the placeholder sorts but never fills its result.
     public static int[][] mergeOverlapingSegments(int[][] segments) {
         // O(n), O(n*n)
         /*

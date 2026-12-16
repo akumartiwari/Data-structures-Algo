@@ -14,11 +14,17 @@ public class ObjectOrientedDesign {
             sb = new StringBuilder();
         }
 
+        // Problem: Insert text at the editor's current cursor position.
+        // Algorithm: Insert into the StringBuilder and advance the cursor by the inserted length.
+        // Example: Input empty editor,addText("abc"); Output text="abc",cursor=3; Explanation: insertion advances the cursor by three.
         public void addText(String text) {
             sb.insert(cursorPos, text);
             cursorPos += text.length();
         }
 
+        // Problem: Delete up to k characters immediately before the cursor.
+        // Algorithm: Remove the available prefix segment and return its length.
+        // Example: Input text="abc",cursor=3,k=1; Output 1; Explanation: the final character is removed, leaving "ab".
         public int deleteText(int k) {
             int min = Math.min(k, cursorPos);
             cursorPos -= min;
@@ -26,12 +32,18 @@ public class ObjectOrientedDesign {
             return min;
         }
 
+        // Problem: Move the cursor left by up to k positions and show up to ten preceding characters.
+        // Algorithm: Clamp the cursor at zero and return the substring ending at its new position.
+        // Example: Input text="abcdef",cursor=6,k=2; Output "abcd"; Explanation: the cursor moves to index 4.
         public String cursorLeft(int k) {
             int min = Math.min(k, cursorPos);
             cursorPos -= min;
             return cursorPos < 10 ? sb.substring(0, cursorPos) : sb.substring(cursorPos - 10, cursorPos);
         }
 
+        // Problem: Move the cursor right by up to k positions and show up to ten preceding characters.
+        // Algorithm: Clamp the cursor at the text length and return the substring ending at its new position.
+        // Example: Input text="abcdef",cursor=2,k=2; Output "abcd"; Explanation: the cursor moves to index 4.
         public String cursorRight(int k) {
             cursorPos = Math.min(sb.length(), cursorPos + k);
             return cursorPos < 10 ? sb.substring(0, cursorPos) : sb.substring(cursorPos - 10, cursorPos);
@@ -58,6 +70,9 @@ public class ObjectOrientedDesign {
             set = new TreeSet<>();
         }
 
+        // Problem: Record an uploaded video and maintain the longest uploaded prefix.
+        // Algorithm: Store the video number and advance the prefix while each next number is present.
+        // Example: Input uploads 1 then 2; Output longest()=2; Explanation: both videos form a consecutive prefix.
         public void upload(int video) {
             set.add(video);
             if (video == 1 && l == 0) l = 1;
@@ -94,6 +109,9 @@ public class ObjectOrientedDesign {
             for (int num : nums2) map2.put(num, map2.getOrDefault(num, 0) + 1);
         }
 
+        // Problem: Add val to nums2[index] while maintaining pair-sum counts.
+        // Algorithm: Decrement the old value's frequency, update the element, and increment the new frequency.
+        // Example: Input nums2=[1,2],index=0,val=1; Output nums2=[2,2]; Explanation: index 0 is incremented by 1.
         public void add(int index, int val) {
             map2.put(nums2[index], map2.getOrDefault(nums2[index], 0) - 1);
             if (map2.get(nums2[index]) <= 0) map2.remove(nums2[index]);
@@ -101,6 +119,9 @@ public class ObjectOrientedDesign {
             map2.put(nums2[index], map2.getOrDefault(nums2[index], 0) + 1);
         }
 
+        // Problem: Count index pairs, one from each array, whose values sum to tot.
+        // Algorithm: For each nums1 value, add the stored frequency of its complement in nums2.
+        // Example: Input nums1=[1],nums2=[2,2],tot=3; Output 2; Explanation: both second-array values pair with 1.
         public int count(int tot) {
             int cnt = 0;
             for (int num : nums1) {
@@ -132,6 +153,9 @@ class Allocator {
         tm.put(0, n);
     }
 
+    // Problem: Allocate the first contiguous free block of size elements to mID.
+    // Algorithm: Scan ordered free-interval starts for a large enough span, then mark the selected cells.
+    // Example: Input n=5,size=2,mID=7; Output start index 0; Explanation: the first two cells are free.
     public int allocate(int size, int mID) {
         int ind = -1;
         for (Map.Entry<Integer, Integer> entry : tm.entrySet()) {
@@ -165,6 +189,9 @@ class Allocator {
         return ind;
     }
 
+    // Problem: Free every allocated cell owned by mID and return the number released.
+    // Algorithm: Incomplete: clears matching cells, then merges intervals while mutating the map being traversed.
+    // Example: Input n=10; allocate(2,7),allocate(2,8),allocate(2,9),free(7),free(8); Output ConcurrentModificationException; Explanation: interval merging mutates the iterated map.
     public int free(int mID) {
         int cnt = 0;
         System.out.println(Arrays.toString(allocator) + "size=" + allocator.length);
@@ -217,6 +244,9 @@ class Allocator {
             this.k = k;
         }
 
+        // Problem: Report whether the latest k stream values all equal the configured value.
+        // Algorithm: Increment the matching-run count or reset it, then compare it with k.
+        // Example: Input value=4,k=3,stream=[4,4,4]; Output false,false,true; Explanation: the matching run reaches length three on the last call.
         public boolean consec(int num) {
 
             if (num == value) cntK++;

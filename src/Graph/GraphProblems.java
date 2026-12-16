@@ -106,9 +106,12 @@ public class GraphProblems {
         return maxSum;
     }
 
+    // Problem: Count grid cells that are neither walls nor guarded by a guard's unobstructed line of sight.
+    // Algorithm: Cast rays from every guard in four directions until blocked, mark visible cells, then count unmarked cells.
     // TC = O(mn), SC = O(mn)
     // Author : Anand
     // DFS on graph
+    // Example: m=1, n=3, guards=[[0,0]], walls=[] -> 0
     public int countUnguarded(int m, int n, int[][] guards, int[][] walls) {
         char[][] grid = new char[m][n];
         Queue<int[]> queue = new LinkedList<>();
@@ -150,6 +153,9 @@ public class GraphProblems {
         return x >= 0 && x < grid.length && y >= 0 && y < grid[0].length && grid[x][y] != 'W' && grid[x][y] != 'G';
     }
 
+    // Problem: Find the longest delay before leaving the start while still reaching safety before the fire.
+    // Algorithm: Binary-search the delay and simulate fire and person movement with BFS for each feasibility check.
+    // Example: grid=[[0,0],[0,0]] -> 1000000000
     public int maximumMinutes(int[][] grid) {
         int m = grid.length;
         int n = grid[0].length;
@@ -232,7 +238,9 @@ public class GraphProblems {
         return copy;
     }
 
-    // TODO
+    // Problem: Attempt to maximize Alice's root-to-leaf profit while Bob moves toward the root.
+    // Algorithm: TODO/incomplete; it computes shortest-path data for both agents, then sums node values using those maps.
+    // Example: edges=[[0,1]], bob=1, amount=[2,4] -> -9223372036854775803 (current overflowed placeholder result)
     public int mostProfitablePath(int[][] edges, int bob, int[] amount) {
         Map<Integer, List<Integer>> graph = new HashMap<>();
         Map<Pair<Integer, Integer>, Integer> dm = new HashMap<>(); // wt of each edge

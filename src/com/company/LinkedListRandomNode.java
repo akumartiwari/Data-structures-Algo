@@ -20,6 +20,8 @@ class LinkedListRandomNode {
     /**
      * Returns a random node's value.
      */
+    // Algorithm: Traverse the list and replace the selected value with reservoir-sampling probability 1 / nodesSeen.
+     // Example: Input list=[7]; Output 7; Explanation: the sole node is always selected.
     public int getRandom() {
         int elem = -1, index = -1;
         ListNode temp = head;
