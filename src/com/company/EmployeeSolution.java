@@ -1,6 +1,6 @@
 package com.company;
 
-import javafx.util.Pair;
+import util.Pair;
 
 import java.awt.*;
 import java.math.BigInteger;

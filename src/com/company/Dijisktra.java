@@ -1,8 +1,9 @@
 package com.company;
 
-import javafx.util.Pair;
+import util.Pair;
 
-import java.util.HashMap;import java.util.*;
+import java.util.HashMap;
+import java.util.*;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.HashMap;
 

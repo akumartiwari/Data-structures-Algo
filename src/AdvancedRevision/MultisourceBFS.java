@@ -1,6 +1,6 @@
 package AdvancedRevision;
 
-import javafx.util.Pair;
+import util.Pair;
 
 import java.util.HashMap;
 import java.util.*;

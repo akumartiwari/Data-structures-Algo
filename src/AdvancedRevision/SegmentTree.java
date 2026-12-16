@@ -1,8 +1,8 @@
 package AdvancedRevision;
 
-import javafx.util.Pair;
 
-import java.util.HashMap;import java.util.*;
+import java.util.HashMap;
+import java.util.*;
 
 // Implementation of segment tree
 public class SegmentTree {
